@@ -135,3 +135,16 @@ fn wide_characters_and_emoji_take_two_columns() {
 fn nearby_narrow_characters_take_one_column_each() {
   assert width("\u{303f}ꓐﬀ\u{fe70}｡🙐🜀🨀") == 8
 }
+
+@test
+fn styles_preserve_text_and_width() {
+  with Colored {
+    ["", "a", "りんご", "🚀", "a りんご 🚀"].each(|text| {
+      styled = text |> blue |> underline |> background(214)
+      assert strip(styled) == text
+      assert strip(strip(styled)) == strip(styled)
+      assert width(styled) == width(text)
+      assert width(pad_end(styled, 12)) == 12
+    })
+  }
+}
